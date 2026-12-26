@@ -1,0 +1,6 @@
+{
+  "name": "Special Parts Inventory System",
+  "description": "Sub-warehouse inventory management system for special spare parts with Gemini AI document extraction, human-in-the-loop receiving verification, Google Sheets database, Google Drive archive, and barcode/QR scanning.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
