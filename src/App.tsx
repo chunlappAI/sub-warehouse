@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { User } from 'firebase/auth';
 import {
   ArrowRightLeft,
@@ -47,11 +47,22 @@ import {
 import { SignedOutLanding } from './components/SignedOutLanding';
 import { ConfirmDialogConfig, ConfirmModal } from './components/ConfirmModal';
 import { DashboardView, NavTab } from './components/DashboardView';
-import { DocumentReceivingView } from './components/DocumentReceivingView';
-import { InventorySearchView } from './components/InventorySearchView';
-import { StockMovementView } from './components/StockMovementView';
-import { MasterDataView } from './components/MasterDataView';
-import { ReportsAuditView } from './components/ReportsAuditView';
+
+const DocumentReceivingView = lazy(() =>
+  import('./components/DocumentReceivingView').then((m) => ({ default: m.DocumentReceivingView }))
+);
+const InventorySearchView = lazy(() =>
+  import('./components/InventorySearchView').then((m) => ({ default: m.InventorySearchView }))
+);
+const StockMovementView = lazy(() =>
+  import('./components/StockMovementView').then((m) => ({ default: m.StockMovementView }))
+);
+const MasterDataView = lazy(() =>
+  import('./components/MasterDataView').then((m) => ({ default: m.MasterDataView }))
+);
+const ReportsAuditView = lazy(() =>
+  import('./components/ReportsAuditView').then((m) => ({ default: m.ReportsAuditView }))
+);
 
 const NAV_ITEMS: Array<{ id: NavTab; label: string; icon: React.ComponentType<{ className?: string }> }> = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -697,7 +708,14 @@ export default function App() {
               <div className="h-64 animate-pulse rounded-lg border border-slate-200 bg-white" />
             </div>
           ) : (
-            <>
+            <Suspense
+              fallback={
+                <div className="flex min-h-[240px] items-center justify-center rounded-lg border border-slate-200 bg-white text-xs text-slate-500">
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin text-sky-700" />
+                  Loading module...
+                </div>
+              }
+            >
               {activeTab === 'dashboard' && (
                 <DashboardView
                   db={db}
@@ -759,7 +777,7 @@ export default function App() {
                   onNotify={notify}
                 />
               )}
-            </>
+            </Suspense>
           )}
         </main>
       </div>
